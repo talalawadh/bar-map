@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.6.0">
 </head>
 <body>
 <main id="stage">
@@ -23,9 +23,19 @@
   </form>
   <div id="tools">
     <button id="tLoc" title="موقعي" aria-label="موقعي"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
+    <button id="tHome" title="التنومة" aria-label="ارجع إلى التنومة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+    <button id="tBase" title="بدّل بين القمر والشارع المفتوح" aria-label="بدّل بين القمر والشارع المفتوح"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
+    <button id="tMix" title="مؤشر الشفافية" aria-label="مؤشر الشفافية"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M4 18h16"/><circle cx="14" cy="18" r="2.500" fill="currentColor"/></svg></button>
+    <button id="tSpring" title="طبقة الربيع" aria-label="طبقة الربيع"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V10m0 6c-5 0-7-3-7-7 5 0 7 3 7 7m0-4c0-5 3-7 7-7 0 5-3 7-7 7"/></svg></button>
+    <button id="tRain" title="المطر الآن" aria-label="المطر الآن"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1A3.500 3.500 0 0 1 17 15zM8 18l-1 3m6-3l-1 3m6-3l-1 3"/></svg></button>
     <button id="tDraw" title="قياس ورسم مسار" aria-label="قياس ورسم مسار"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18c8 0-2-11 10-12"/></svg></button>
     <button id="tCmp" title="ستارة المقارنة" aria-label="ستارة المقارنة"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 2v20"/></svg></button>
-    <button id="tHome" title="التنومة" aria-label="ارجع إلى التنومة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+  </div>
+  <div id="mix" role="group" aria-label="شفافية الشارع المفتوح فوق القمر" hidden>
+    <button id="mixSat" title="القمر فقط" aria-label="القمر فقط"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9l6 6M4 8l4-4 4 4-4 4zM12 16l4-4 4 4-4 4zM5 15a4 4 0 0 0 4 4"/></svg></button>
+    <input type="range" id="mixOp" min="0" max="100" aria-label="وضوح الشارع المفتوح">
+    <output id="mixOut" for="mixOp"></output>
+    <button id="mixMap" title="الشارع المفتوح كامل" aria-label="الشارع المفتوح بأعلى وضوح"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
   </div>
   <div id="gpsbar" class="bar" hidden>
     <b id="gpsInfo" role="status"></b>
@@ -37,6 +47,17 @@
     <div class="row"><button id="dUndo">تراجع</button><button id="dSave" class="pri">حفظ كمسار</button><button id="dCancel">إلغاء</button></div>
   </div>
   <div id="legend" hidden></div>
+  <div id="live" role="group" aria-label="مراقبة المطر" hidden>
+    <div class="lt"><b id="liveT"></b><span id="liveS"></span></div>
+    <div class="lc">
+      <button id="liveP" aria-label="شغّل الحركة"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pl" d="M8 5l11 7-11 7z"/><path class="pa" d="M8 5v14M16 5v14"/></svg></button>
+      <input type="range" id="liveI" min="0" max="6" value="6" aria-label="وقت الصورة">
+      <button id="liveC" title="الغيوم" aria-label="الغيوم"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1A3.500 3.500 0 0 1 17 18z"/></svg></button>
+      <button id="liveB" title="البرق" aria-label="البرق"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button>
+    </div>
+    <div class="lk"><span>خفيف</span><i></i><span>غزير</span></div>
+    <small id="liveN" role="status"></small>
+  </div>
   <div id="drop" hidden>أفلت ملفات رحلاتك هنا</div>
   <div id="toast" role="status" hidden></div>
 </main>
@@ -54,7 +75,7 @@
 
   <section id="p-spring" class="tab">
     <div class="seg" id="ovMode">
-      <button data-v="new">ربيع جديد</button><button data-v="green">كل الخضرة</button><button data-v="rain">الأمطار</button><button data-v="off">بدون</button>
+      <button data-v="new">ربيع جديد</button><button data-v="green">كل الخضرة</button><button data-v="rain">المطر الآن</button><button data-v="off">بدون</button>
     </div>
     <p class="hint" id="modeHint"></p>
 
@@ -73,16 +94,19 @@
         <select id="src"><option value="viirs">الأحدث: VIIRS، يتحدث يومياً، نحو 500م</option><option value="modis">الأرشيف: MODIS، كل 16 يوم، نحو 250م</option></select>
       </label>
     </div>
-    <label class="f" id="rainBox">مجموع أمطار
-      <select id="rainDays"><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوم</option><option value="60">آخر 60 يوم</option></select>
-    </label>
+    <div id="rainBox">
+      <label class="f">المصدر
+        <select id="rainSrc"><option value="auto">تلقائي حسب المكان</option><option value="radar">رادار أرضي (RainViewer)</option><option value="sat">قمر صناعي (EUMETSAT)</option></select>
+      </label>
+      <p class="hint">الرادار أدق لكنه يغطي بعض المناطق: الرياض وحائل وتركيا داخله، والتنومة وبريدة ومصر برّاه. وين ما فيه رادار يتحول للقمر، وهو تقدير من الغيوم كل 15 دقيقة وممكن يفوّت مطر خفيف. لا تعتمد عليه وحده في السيول.</p>
+    </div>
     <label class="f" id="opBox">وضوح الطبقة <input type="range" id="ovOp" min="20" max="100"></label>
 
     <div id="hotBox">
       <button class="pri wide" id="hot">وين أكثر خضرة في الشاشة؟</button>
       <ol id="hotList"></ol>
+      <p class="hint">المزارع الشتوية تخضر بنفس الوقت وتظهر مع الربيع، والدوائر المنتظمة غالباً محاور ري. قارن المكان بالصورة الفضائية قبل ما تشد له.</p>
     </div>
-    <p class="hint">المزارع الشتوية تخضر بنفس الوقت وتظهر مع الربيع، والدوائر المنتظمة غالباً محاور ري. قارن المكان بالصورة الفضائية قبل ما تشد له.</p>
   </section>
 
   <section id="p-layers" class="tab" hidden>
@@ -96,7 +120,7 @@
       <label class="chk"><input type="checkbox" id="roads"> طبّق الشارع المفتوح فوق الصورة</label>
       <div id="roadCtl">
         <label class="f" for="roadOp">الوضوح <output id="roadOut" for="roadOp"></output>
-          <input type="range" id="roadOp" min="10" max="100" step="5">
+          <input type="range" id="roadOp" min="0" max="100">
         </label>
         <label class="f">طريقة العرض
           <select id="roadStyle"><option value="lines">الطرق والدروب والأسماء فقط</option><option value="full">الخريطة كاملة بخلفيتها</option></select>
@@ -113,6 +137,7 @@
     <h2>مصدرك الخاص</h2>
     <p class="hint">الصق رابط أي خريطة فيه {x} و{y} و{z}. ينحفظ في هذا المتصفح فقط، والالتزام بشروط صاحب الخريطة عليك.</p>
     <form id="cForm" class="row"><input id="cUrl" dir="ltr" inputmode="url" spellcheck="false" placeholder="https://…/{z}/{x}/{y}" aria-label="رابط مصدرك الخاص" autocomplete="off"><button>طبّق</button></form>
+    <div id="shareBox" hidden><button id="cShare" class="wide" type="button">انسخ رابطي الخاص لجهاز ثاني</button><p class="hint">افتح الرابط في جوالك مرة وحدة وينضاف مصدرك هناك. اللي معه الرابط يقدر يشوف المصدر، فخله لك.</p></div>
     <h2>قوقل ستلايت الرسمي</h2>
     <p class="hint">يحتاج مفتاح Map Tiles API من حسابك في Google Cloud، والاستخدام الزائد عن الحد المجاني عليه رسوم. ينحفظ المفتاح في هذا المتصفح فقط.</p>
     <form id="gForm" class="row"><input id="gKey" type="password" placeholder="مفتاح API" aria-label="مفتاح قوقل" autocomplete="off"><button>حفظ</button></form>
@@ -150,10 +175,16 @@
   <div class="row"><button class="pri" value="ok">حفظ</button><button value="no" formnovalidate>إلغاء</button></div>
 </form></dialog>
 
+<dialog id="ask" aria-labelledby="askT"><form method="dialog">
+  <h2 id="askT">تضيف مصدر خرائط؟</h2>
+  <p>الرابط اللي فتحته يضيف خريطة من <b id="askHost" class="ltr"></b>. وافق إذا الرابط لك أو تثق في صاحبه.</p>
+  <div class="row"><button class="pri" value="ok">أضف المصدر</button><button value="no">إلغاء</button></div>
+</form></dialog>
+
 <script src="lib/leaflet.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/palettes.js"></script>
 <script src="geo.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=1.6.0"></script>
 </body>
 </html>
